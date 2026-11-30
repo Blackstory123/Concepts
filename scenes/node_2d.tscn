@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://buswsar7rxlgh"]
+
+[ext_resource type="PackedScene" uid="uid://dacpfrac164ym" path="res://scenes/village.tscn" id="1_4dvvg"]
+[ext_resource type="PackedScene" uid="uid://du2g430hqsqag" path="res://scenes/player.tscn" id="2_4dvvg"]
+[ext_resource type="Script" uid="uid://c4mbgwiorxf8p" path="res://npc_test.gd" id="3_rnjyy"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6rmpw"]
+
+[node name="Node2D" type="Node2D" unique_id=2016605342]
+y_sort_enabled = true
+
+[node name="Village" parent="." unique_id=518572974 instance=ExtResource("1_4dvvg")]
+
+[node name="Player" parent="." unique_id=2102624264 instance=ExtResource("2_4dvvg")]
+unique_name_in_owner = true
+position = Vector2(138, 28)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=398943269]
+position = Vector2(54, -41)
+scale = Vector2(0.1, 0.1)
+texture = SubResource("NoiseTexture2D_6rmpw")
+script = ExtResource("3_rnjyy")
