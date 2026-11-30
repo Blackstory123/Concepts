@@ -18,23 +18,23 @@ func parse() -> Array[CallStmt]:
 	return statements
 
 func _parse_call_statement() -> CallStmt:
-	var name_token = _consume(Token.TokenType.IDENTIFIER, "Funktionsname erwartet.")
-	_consume(Token.TokenType.LPAREN, "'(' nach Funktionsname erwartet.")
+	var name_token = _consume(Token.TokenType.IDENTIFIER, "Function name expected.")
+	_consume(Token.TokenType.LPAREN, "'(' expected after the function name.")
 	
 	var args: Array[String] = []
 	if not _check(Token.TokenType.RPAREN):
-		var arg_token = _consume(Token.TokenType.IDENTIFIER, "Argument erwartet.")
+		var arg_token = _consume(Token.TokenType.IDENTIFIER, "Argument expected.")
 		args.append(arg_token.lexeme)
 	
-	_consume(Token.TokenType.RPAREN, "')' nach Argumenten erwartet.")
-	_consume(Token.TokenType.SEMICOLON, "';' am Ende der Anweisung erwartet.")
+	_consume(Token.TokenType.RPAREN, "')' expects arguments.")
+	_consume(Token.TokenType.SEMICOLON, "';' is expected at the end of the statement.")
 	
 	return CallStmt.new(name_token.lexeme, args)
 
 func _consume(type: Token.TokenType, message: String) -> Token:
 	if _check(type):
 		return _advance()
-	push_error("Parse-Fehler (Zeile %d): %s" % [tokens[current].line, message])
+	push_error("Parse error (line %d): %s" % [tokens[current].line, message])
 	return tokens[current]
 
 func _check(type: Token.TokenType) -> bool:

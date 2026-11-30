@@ -30,7 +30,7 @@ func tokenize() -> Array[Token]:
 				elif _is_digit(c):
 					tokens.append(_number())
 				else:
-					push_error("Syntaxfehler (Zeile %d): Unbekanntes Zeichen '%s'" % [line, c])
+					push_error("Syntax error (line %d): Unknown character '%s'" % [line, c])
 	
 	tokens.append(Token.new(Token.TokenType.EOF, "", line))
 	return tokens

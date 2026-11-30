@@ -18,7 +18,7 @@ func _ready() -> void:
 	# 3. Semantische Analyse
 	var analyzer = SemanticAnalyzer.new()
 	if not analyzer.analyze(ast):
-		print("Abbruch wegen semantischer Fehler.")
+		print("Terminated due to semantic errors.")
 		return
 
 	# 4. Runtime & Interpreter

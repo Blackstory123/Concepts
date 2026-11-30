@@ -12,4 +12,4 @@ func move_towards(target_name: String) -> void:
 	if target_name == "player" and player_node and npc_node:
 		var dir = (player_node.global_position - npc_node.global_position).normalized()
 		npc_node.global_position += dir * 20.0
-		print("NPC bewegt sich in Richtung Spieler:", npc_node.global_position)
+		print("NPC moves toward the player:", npc_node.global_position)
